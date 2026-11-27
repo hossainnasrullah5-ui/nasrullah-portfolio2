@@ -1668,9 +1668,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // Default flagship portfolio items.
-    // Make sure your GitHub repo has video1.mp4, video2.mp4, video3.mp4, video4.mp4 (exact lowercase names),
-    // OR replace videoUrl with an Unlisted YouTube link (YouTube thumbnails load automatically!).
     const DEFAULT_PROJECTS = [
       {
         id: "aura-luxe",
@@ -1764,13 +1761,11 @@
     function buildThumbMedia(videoSrc) {
       if (!videoSrc) return "";
 
-      // 1. YouTube -> auto high-res thumbnail
       const ytId = extractYouTubeId(videoSrc);
       if (ytId) {
         return `<img class="thumb-media" src="https://img.youtube.com/vi/${ytId}/maxresdefault.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';}else{this.style.display='none';}" alt="Video preview" />`;
       }
 
-      // 2. Direct MP4 / WebM / local blob -> show 1-second frame immediately + play on hover
       const isDirectVideo = videoSrc.endsWith(".mp4") || videoSrc.endsWith(".webm") || videoSrc.startsWith("blob:");
       if (isDirectVideo) {
         const previewSrc = videoSrc.startsWith("blob:") ? videoSrc : `${videoSrc}#t=1.2`;
@@ -1859,7 +1854,6 @@
       showToast("Video removed from portfolio.");
     }
 
-    // Filter buttons
     document.getElementById("filterBar").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
@@ -1869,13 +1863,11 @@
       renderProjects();
     });
 
-    // Player modal close
     document.getElementById("closePlayerBtn").addEventListener("click", closePlayer);
     document.getElementById("playerModal").addEventListener("click", (e) => {
       if (e.target.id === "playerModal") closePlayer();
     });
 
-    // Upload modal open/close
     const uploadModal = document.getElementById("uploadModal");
     function openUpload() { uploadModal.classList.add("open"); }
     function closeUpload() { uploadModal.classList.remove("open"); }
@@ -1888,7 +1880,6 @@
       if (e.target.id === "uploadModal") closeUpload();
     });
 
-    // Source tabs
     document.querySelectorAll(".source-tab").forEach(tab => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".source-tab").forEach(t => t.classList.remove("active"));
@@ -1899,7 +1890,6 @@
       });
     });
 
-    // Upload form submit
     document.getElementById("uploadForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const title = document.getElementById("vidTitle").value.trim();
@@ -1948,7 +1938,6 @@
       showToast("New video added to your portfolio!");
     });
 
-    // Export JSON
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
       const data = JSON.stringify(getAllProjects(), null, 2);
       navigator.clipboard.writeText(data).then(() => {
@@ -1963,7 +1952,6 @@
       });
     });
 
-    // Initial render
     renderProjects();
   </script>
 </body>
