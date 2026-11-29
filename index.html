@@ -12,6 +12,7 @@
     :root {
       --bg-light: #FFFFFF;
       --bg-soft: #F6F7FB;
+      --bg-card: #FFFFFF;
       --bg-dark: #0B0D12;
       --bg-dark-card: #131720;
       --text-main: #0D1117;
@@ -23,6 +24,7 @@
       --accent: #4F46E5;
       --accent-soft: #EEF2FF;
       --accent-green: #10B981;
+      --nav-bg: rgba(255, 255, 255, 0.84);
       --radius-xl: 26px;
       --radius-lg: 20px;
       --radius-md: 15px;
@@ -30,6 +32,21 @@
       --shadow-sm: 0 2px 12px rgba(13, 17, 23, 0.04);
       --shadow-md: 0 16px 40px rgba(13, 17, 23, 0.08);
       --shadow-lg: 0 28px 64px rgba(13, 17, 23, 0.14);
+    }
+
+    /* Dark Cinema Mode Variables */
+    [data-theme="dark"] {
+      --bg-light: #0A0C10;
+      --bg-soft: #10141D;
+      --bg-card: #151A25;
+      --text-main: #F3F5F8;
+      --text-muted: #98A4B8;
+      --border-light: #222938;
+      --accent-soft: rgba(79, 70, 229, 0.16);
+      --nav-bg: rgba(10, 12, 16, 0.85);
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,17 +58,19 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .serif-italic {
       font-family: 'Playfair Display', Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+      background: linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
+    [data-theme="dark"] .serif-italic,
     .dark-section .serif-italic {
       background: linear-gradient(135deg, #A5B4FC 0%, #C4B5FD 100%);
       -webkit-background-clip: text;
@@ -72,7 +91,7 @@
 
     /* Top Scrolling Announcement Bar */
     .top-ticker {
-      background: #07090D;
+      background: #06080C;
       color: #E2E8F0;
       border-bottom: 1px solid #1B212E;
       padding: 9px 0;
@@ -112,10 +131,10 @@
       position: sticky;
       top: 0;
       z-index: 120;
-      background: rgba(255, 255, 255, 0.84);
+      background: var(--nav-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(229, 232, 240, 0.85);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .scroll-progress {
@@ -157,7 +176,7 @@
       justify-content: center;
       font-size: 0.85rem;
       font-weight: 700;
-      border: 2px solid #E5E8F0;
+      border: 2px solid var(--border-light);
       flex-shrink: 0;
     }
 
@@ -176,7 +195,7 @@
     .nav-links a {
       padding: 7px 15px;
       border-radius: var(--radius-pill);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text-muted);
       transition: all 0.2s ease;
@@ -184,11 +203,30 @@
 
     .nav-links a:hover {
       color: var(--text-main);
-      background: #FFFFFF;
+      background: var(--bg-card);
       box-shadow: var(--shadow-sm);
     }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: rotate(12deg);
+    }
 
     .btn {
       display: inline-flex;
@@ -209,10 +247,14 @@
       box-shadow: 0 6px 18px rgba(11, 13, 18, 0.16);
     }
 
+    [data-theme="dark"] .btn-dark {
+      background: #FFFFFF;
+      color: #0B0D12;
+    }
+
     .btn-dark:hover {
-      background: #1E2330;
       transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(11, 13, 18, 0.22);
+      box-shadow: 0 10px 26px rgba(11, 13, 18, 0.25);
     }
 
     .btn-accent {
@@ -223,45 +265,45 @@
 
     .btn-accent:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.38);
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.4);
     }
 
     .btn-outline {
-      background: #fff;
+      background: var(--bg-card);
       color: var(--text-main);
       border-color: var(--border-light);
     }
 
     .btn-outline:hover {
       background: var(--bg-soft);
-      border-color: #CBD5E1;
+      border-color: var(--accent);
       transform: translateY(-1.5px);
     }
 
     .btn-pill { border-radius: var(--radius-pill); padding: 9px 19px; font-size: 0.86rem; }
 
-    .btn-white { background: #fff; color: var(--bg-dark); }
+    .btn-white { background: #fff; color: #0B0D12; }
     .btn-white:hover { background: #EEF2FF; transform: translateY(-2px); }
 
     .btn-outline-dark {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.05);
       color: #fff;
       border-color: var(--border-dark);
     }
 
     .btn-outline-dark:hover {
-      background: rgba(255, 255, 255, 0.1);
-      border-color: #475569;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #6366F1;
       transform: translateY(-1.5px);
     }
 
     /* Hero Section */
     .hero {
-      padding: 76px 0 72px;
+      padding: 72px 0 64px;
       background:
-        radial-gradient(680px 420px at 88% 14%, rgba(79, 70, 229, 0.11), transparent 65%),
+        radial-gradient(680px 420px at 88% 14%, rgba(79, 70, 229, 0.12), transparent 65%),
         radial-gradient(540px 380px at 10% 82%, rgba(16, 185, 129, 0.07), transparent 65%),
-        #FFFFFF;
+        var(--bg-light);
     }
 
     .hero-grid {
@@ -277,12 +319,12 @@
       gap: 9px;
       padding: 7px 16px;
       border-radius: var(--radius-pill);
-      background: #FFFFFF;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       box-shadow: var(--shadow-sm);
       font-size: 0.81rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--text-muted);
       margin-bottom: 24px;
     }
 
@@ -310,7 +352,7 @@
 
     .hero-tagline {
       font-size: 0.92rem;
-      color: #4F46E5;
+      color: #6366F1;
       font-weight: 500;
       margin-bottom: 18px;
       padding-bottom: 18px;
@@ -322,7 +364,7 @@
       font-size: 1.03rem;
       color: var(--text-muted);
       max-width: 570px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .hero-bio strong { color: var(--text-main); font-weight: 600; }
@@ -331,7 +373,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .open-to {
@@ -339,7 +381,7 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding-top: 22px;
+      padding-top: 20px;
       border-top: 1px solid var(--border-light);
     }
 
@@ -356,10 +398,10 @@
       padding: 5px 12px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-light);
-      background: #fff;
+      background: var(--bg-card);
       font-size: 0.79rem;
       font-weight: 600;
-      color: #475569;
+      color: var(--text-muted);
     }
 
     /* Hero Portrait */
@@ -372,10 +414,10 @@
       aspect-ratio: 4 / 4.65;
       border-radius: 30px;
       overflow: hidden;
-      background: linear-gradient(145deg, #E2E8F0 0%, #CBD5E1 100%);
+      background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
       box-shadow: var(--shadow-lg);
-      border: 5px solid #FFFFFF;
-      outline: 1px solid rgba(13, 17, 23, 0.08);
+      border: 5px solid var(--bg-card);
+      outline: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -383,19 +425,19 @@
 
     .portrait-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .portrait-fallback { text-align: center; padding: 32px; color: #334155; }
+    .portrait-fallback { text-align: center; padding: 32px; color: #CBD5E1; }
     .portrait-fallback .initials {
-      width: 96px; height: 96px; border-radius: 50%; background: var(--bg-dark); color: #fff;
+      width: 96px; height: 96px; border-radius: 50%; background: #4F46E5; color: #fff;
       font-size: 2rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px;
     }
 
     .float-badge {
       position: absolute;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--bg-card);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 12px 32px rgba(13, 17, 23, 0.12);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-md);
       padding: 10px 16px;
       border-radius: var(--radius-pill);
       font-size: 0.8rem;
@@ -412,6 +454,84 @@
     .badge-1 { top: 24px; left: -20px; }
     .badge-2 { top: 44%; right: -20px; }
     .badge-3 { bottom: 26px; left: -16px; }
+
+    /* Hero Showreel Banner */
+    .showreel-strip {
+      margin-top: 52px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .showreel-strip:hover {
+      border-color: #6366F1;
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(79, 70, 229, 0.16);
+    }
+
+    .showreel-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .showreel-mini-vid {
+      width: 120px;
+      height: 68px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0B0D12;
+      position: relative;
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+    }
+
+    .showreel-mini-vid video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showreel-play-mini {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .showreel-meta span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6366F1;
+      margin-bottom: 2px;
+    }
+
+    .showreel-meta h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .showreel-meta p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
     /* Tools Marquee */
     .marquee-wrap {
@@ -437,11 +557,11 @@
       gap: 36px;
       font-size: 0.93rem;
       font-weight: 700;
-      color: #475569;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
-    .marquee-item::after { content: "✦"; color: #CBD5E1; font-size: 0.72rem; }
+    .marquee-item::after { content: "✦"; color: #6366F1; font-size: 0.72rem; opacity: 0.5; }
 
     @keyframes marquee {
       0% { transform: translateX(0); }
@@ -452,7 +572,7 @@
     .dark-section {
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(600px 300px at 85% 10%, rgba(79, 70, 229, 0.14), transparent 65%),
+        radial-gradient(600px 300px at 85% 10%, rgba(79, 70, 229, 0.16), transparent 65%),
         radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 100% 100%, 24px 24px;
       color: var(--text-light);
@@ -467,15 +587,19 @@
     }
 
     .stat-card {
-      background: rgba(19, 23, 32, 0.85);
+      background: rgba(19, 23, 32, 0.88);
       border: 1px solid var(--border-dark);
       border-radius: var(--radius-lg);
       padding: 26px;
       backdrop-filter: blur(10px);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .stat-card:hover { transform: translateY(-4px); border-color: #4F46E5; }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: #6366F1;
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.18);
+    }
 
     .stat-num {
       font-size: clamp(2.2rem, 3.8vw, 3.1rem);
@@ -502,7 +626,7 @@
       font-weight: 800;
       letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #4F46E5;
+      color: #6366F1;
       margin-bottom: 10px;
     }
 
@@ -540,7 +664,7 @@
       padding: 9px 16px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-light);
-      background: #fff;
+      background: var(--bg-card);
       color: var(--text-muted);
       font-size: 0.84rem;
       font-weight: 600;
@@ -548,16 +672,15 @@
     }
 
     .filter-btn:hover {
-      border-color: #CBD5E1;
+      border-color: #6366F1;
       color: var(--text-main);
-      background: var(--bg-soft);
     }
 
     .filter-btn.active {
-      background: var(--bg-dark);
+      background: var(--accent);
       color: #fff;
-      border-color: var(--bg-dark);
-      box-shadow: 0 6px 16px rgba(11, 13, 18, 0.18);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
     }
 
     .project-grid {
@@ -567,7 +690,7 @@
     }
 
     .project-card {
-      background: #fff;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -579,8 +702,8 @@
 
     .project-card:hover {
       transform: translateY(-6px);
-      box-shadow: var(--shadow-md);
-      border-color: #C7D2FE;
+      box-shadow: 0 20px 44px rgba(79, 70, 229, 0.16);
+      border-color: #6366F1;
     }
 
     .project-thumb {
@@ -623,7 +746,7 @@
     }
 
     .project-thumb:hover .thumb-overlay {
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.2) 100%);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, 0.18) 100%);
     }
 
     .grad-1 { background: radial-gradient(circle at 20% 20%, #4A3420, #0C0E14 74%); }
@@ -638,7 +761,7 @@
       height: 52px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.94);
-      color: var(--bg-dark);
+      color: #0B0D12;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -678,9 +801,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #4338CA;
+      color: #6366F1;
       background: var(--accent-soft);
-      border: 1px solid #E0E7FF;
+      border: 1px solid rgba(99, 102, 241, 0.22);
       padding: 4px 10px;
       border-radius: var(--radius-pill);
       margin-bottom: 10px;
@@ -718,9 +841,38 @@
       padding: 0;
     }
 
-    .watch-link:hover { color: var(--accent); }
+    .watch-link:hover { color: #6366F1; }
 
-    /* Channels & Social Cards WITH Visual Preview Banners */
+    /* Free Sample Offer Banner */
+    .sample-banner {
+      margin-top: 48px;
+      background: linear-gradient(135deg, #111420 0%, #1E1B4B 55%, #312E81 100%);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: var(--radius-xl);
+      padding: 36px 40px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 20px 50px rgba(49, 46, 129, 0.25);
+    }
+
+    .sample-banner h3 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .sample-banner p {
+      color: #C7D2FE;
+      font-size: 0.96rem;
+      max-width: 600px;
+    }
+
+    /* Channels & Social Cards */
     .channels-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -729,7 +881,7 @@
     }
 
     .channel-card {
-      background: #fff;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       overflow: hidden;
@@ -741,8 +893,8 @@
 
     .channel-card:hover {
       transform: translateY(-6px);
-      border-color: #C7D2FE;
-      box-shadow: var(--shadow-md);
+      border-color: #6366F1;
+      box-shadow: 0 20px 44px rgba(79, 70, 229, 0.16);
     }
 
     .channel-preview {
@@ -764,18 +916,10 @@
       z-index: 1;
     }
 
-    .preview-yt {
-      background: linear-gradient(135deg, #1A0B12 0%, #7F1D1D 52%, #DC2626 100%);
-    }
-    .preview-ig {
-      background: linear-gradient(135deg, #4C1D95 0%, #DB2777 52%, #F59E0B 100%);
-    }
-    .preview-fv1 {
-      background: linear-gradient(135deg, #064E3B 0%, #059669 55%, #10B981 100%);
-    }
-    .preview-fv2 {
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #10B981 100%);
-    }
+    .preview-yt { background: linear-gradient(135deg, #1A0B12 0%, #7F1D1D 52%, #DC2626 100%); }
+    .preview-ig { background: linear-gradient(135deg, #4C1D95 0%, #DB2777 52%, #F59E0B 100%); }
+    .preview-fv1 { background: linear-gradient(135deg, #064E3B 0%, #059669 55%, #10B981 100%); }
+    .preview-fv2 { background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #10B981 100%); }
 
     .preview-ui {
       position: relative;
@@ -785,7 +929,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(11, 13, 18, 0.52);
+      background: rgba(11, 13, 18, 0.56);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -800,7 +944,7 @@
       z-index: 2;
       padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(11, 13, 18, 0.62);
+      background: rgba(11, 13, 18, 0.65);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.16);
       font-size: 0.74rem;
@@ -836,7 +980,7 @@
 
     .channel-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
     .channel-desc { font-size: 0.9rem; color: var(--text-muted); }
-    .channel-url { font-size: 0.84rem; color: #4F46E5; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .channel-url { font-size: 0.84rem; color: #6366F1; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
 
     /* Workflow (Dark) */
     .workflow-grid {
@@ -874,24 +1018,59 @@
     .workflow-step h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; color: #fff; }
     .workflow-step p { font-size: 0.88rem; color: var(--text-dark-muted); }
 
-    /* Quotes */
-    .quotes-grid {
+    /* FAQ Accordion */
+    .faq-list {
+      margin-top: 36px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-      margin-top: 40px;
+      gap: 14px;
+      max-width: 820px;
     }
 
-    .quote-card {
-      background: var(--bg-soft);
+    .faq-item {
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
-      border-left: 4px solid #4F46E5;
-      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-      padding: 26px 28px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
     }
 
-    .quote-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 2.2rem; line-height: 1; color: #A5B4FC; margin-bottom: 4px; }
-    .quote-text { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.2rem; line-height: 1.48; color: var(--text-main); }
+    .faq-item.open { border-color: #6366F1; }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: #6366F1;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 24px 20px;
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
 
     /* Skills & Tools */
     .skills-grid {
@@ -902,7 +1081,7 @@
     }
 
     .skill-col, .info-card {
-      background: #FFFFFF;
+      background: var(--bg-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 26px;
@@ -919,7 +1098,7 @@
       border: 1px solid var(--border-light);
       font-size: 0.84rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--text-main);
     }
 
     .edu-lang-strip {
@@ -941,10 +1120,10 @@
       border: 1px solid var(--border-light);
       font-size: 0.83rem;
       font-weight: 600;
-      color: #1E293B;
+      color: var(--text-main);
     }
 
-    .lang-pill span { font-size: 0.74rem; color: #64748B; font-weight: 500; }
+    .lang-pill span { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
 
     /* Footer CTA */
     .footer-cta { padding: 92px 0 42px; }
@@ -954,7 +1133,7 @@
       height: 66px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid #4F46E5;
+      border: 2px solid #6366F1;
       background: var(--bg-dark-card);
       display: flex;
       align-items: center;
@@ -994,6 +1173,21 @@
     }
 
     .contact-val:hover { border-bottom-color: #818CF8; color: #C7D2FE; }
+
+    .copy-mini-btn {
+      margin-left: 8px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: rgba(255, 255, 255, 0.06);
+      color: #CBD5E1;
+      font-size: 0.73rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .copy-mini-btn:hover { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+
     .footer-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
 
     .footer-bottom {
@@ -1007,11 +1201,52 @@
       color: var(--text-dark-muted);
     }
 
+    /* Floating WhatsApp Button */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.4);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(22, 163, 74, 0.52);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      right: 24px;
+      background: #11141B;
+      color: #fff;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 600;
+      display: none;
+    }
+
     /* Player Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(7, 9, 13, 0.84);
+      background: rgba(7, 9, 13, 0.86);
       backdrop-filter: blur(10px);
       z-index: 500;
       display: none;
@@ -1097,15 +1332,19 @@
       .skills-grid { grid-template-columns: 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .showreel-strip { flex-direction: column; align-items: flex-start; }
     }
 
     @media (max-width: 680px) {
-      .project-grid, .channels-grid, .quotes-grid, .edu-lang-strip { grid-template-columns: 1fr; }
+      .project-grid, .channels-grid, .edu-lang-strip { grid-template-columns: 1fr; }
       .badge-1 { left: 8px; top: 12px; }
       .badge-2 { right: 8px; top: auto; bottom: 68px; }
       .badge-3 { left: 8px; bottom: 14px; }
       .hero { padding: 48px 0; }
       .section { padding: 64px 0; }
+      .sample-banner { padding: 28px 24px; }
+      .wa-float span { display: none; }
+      .wa-float { padding: 14px; }
     }
   </style>
 </head>
@@ -1140,7 +1379,7 @@
         <span class="brand-avatar">
           <img src="profile.jpg" alt="Hossain Nasrullah" onerror="this.style.display='none'; this.parentElement.textContent='HN';" />
         </span>
-        <span>Nasrullah<span style="color:#4F46E5;">.</span></span>
+        <span>Nasrullah<span style="color:#6366F1;">.</span></span>
       </a>
 
       <nav class="nav-links">
@@ -1148,10 +1387,12 @@
         <a href="#channels">Channels</a>
         <a href="#process">How I Work</a>
         <a href="#skills">Skills</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Cinema Mode" title="Toggle Dark / Light Mode">🌙</button>
         <a href="cv.pdf" download class="btn btn-outline btn-pill">CV ↓</a>
         <a href="#contact" class="btn btn-accent btn-pill">Hire Me</a>
       </div>
@@ -1161,50 +1402,68 @@
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="status-pill">
-          <span class="status-dot"></span>
-          Available for Remote Roles &amp; Global Brand Projects
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Available for Remote Roles &amp; Global Brand Projects
+          </div>
+
+          <h1>I craft cinematic <span class="serif-italic">AI videos</span>, commercials &amp; visual worlds.</h1>
+
+          <div class="hero-tagline mono">No camera. No crew. Just AI &amp; Story.</div>
+
+          <p class="hero-bio">
+            I'm <strong>Hossain Nasrullah</strong>, an AI Video Creator &amp; Commercial Filmmaker producing <strong>AI Video Ads, AI Commercials, AI Influencer Content, AI Music Videos, Cinematic Sports Videos, Kids Animation, and Cinematic Short Films</strong>—from concept and precision prompts to final publish-ready cuts.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#work" class="btn btn-dark">Explore Portfolio</a>
+            <a href="#contact" class="btn btn-accent">Book a Project</a>
+            <a href="cv.pdf" download class="btn btn-outline">Download CV ↓</a>
+          </div>
+
+          <div class="open-to">
+            <span class="open-to-label">Specializing In</span>
+            <span class="mini-pill">AI Video Ads</span>
+            <span class="mini-pill">AI Commercials</span>
+            <span class="mini-pill">AI Influencer Content</span>
+            <span class="mini-pill">AI Music Videos</span>
+            <span class="mini-pill">Cinematic Sports</span>
+            <span class="mini-pill">Kids Animation</span>
+          </div>
         </div>
 
-        <h1>I craft cinematic <span class="serif-italic">AI videos</span>, commercials &amp; visual worlds.</h1>
-
-        <div class="hero-tagline mono">No camera. No crew. Just AI &amp; Story.</div>
-
-        <p class="hero-bio">
-          I'm <strong>Hossain Nasrullah</strong>, an AI Video Creator &amp; Commercial Filmmaker producing <strong>AI Video Ads, AI Commercials, AI Influencer Content, AI Music Videos, Cinematic Sports Videos, Kids Animation, and Cinematic Short Films</strong>—from concept and precision prompts to final publish-ready cuts.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="#work" class="btn btn-dark">Explore Portfolio</a>
-          <a href="#contact" class="btn btn-accent">Book a Project</a>
-          <a href="cv.pdf" download class="btn btn-outline">Download CV ↓</a>
-        </div>
-
-        <div class="open-to">
-          <span class="open-to-label">Specializing In</span>
-          <span class="mini-pill">AI Video Ads</span>
-          <span class="mini-pill">AI Commercials</span>
-          <span class="mini-pill">AI Influencer Content</span>
-          <span class="mini-pill">AI Music Videos</span>
-          <span class="mini-pill">Cinematic Sports</span>
-          <span class="mini-pill">Kids Animation</span>
+        <div class="hero-visual">
+          <div class="portrait-card">
+            <img src="profile.jpg" alt="Hossain Nasrullah" onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='block';" />
+            <div class="portrait-fallback" id="portraitFallback" style="display:none;">
+              <div class="initials">HN</div>
+              <strong>Hossain Nasrullah</strong>
+              <p style="font-size:0.84rem; margin-top:6px; opacity:0.8;">AI Video Creator &amp; Commercial Filmmaker</p>
+            </div>
+          </div>
+          <div class="float-badge badge-1"><span class="dot"></span> AI Commercials &amp; Ads</div>
+          <div class="float-badge badge-2"><span class="dot" style="background:#10B981;"></span> AI Influencer &amp; UGC</div>
+          <div class="float-badge badge-3"><span class="dot" style="background:#F59E0B;"></span> Music, Sports &amp; Kids AI</div>
         </div>
       </div>
 
-      <div class="hero-visual">
-        <div class="portrait-card">
-          <img src="profile.jpg" alt="Hossain Nasrullah" onerror="this.style.display='none'; document.getElementById('portraitFallback').style.display='block';" />
-          <div class="portrait-fallback" id="portraitFallback" style="display:none;">
-            <div class="initials">HN</div>
-            <strong>Hossain Nasrullah</strong>
-            <p style="font-size:0.84rem; margin-top:6px; opacity:0.8;">AI Video Creator &amp; Commercial Filmmaker</p>
+      <!-- Auto-Playing Showreel Strip -->
+      <div class="showreel-strip" onclick="openPlayer('aura-luxe')">
+        <div class="showreel-left">
+          <div class="showreel-mini-vid">
+            <video src="Aura_Luxe_Jewels%20(1)%20(online-video-cutter.com).mp4" autoplay muted loop playsinline></video>
+            <div class="showreel-play-mini">▶</div>
+          </div>
+          <div class="showreel-meta">
+            <span>Featured Showreel Preview</span>
+            <h3>Watch Flagship 2K AI Commercial Production</h3>
+            <p>Click to play full-screen with studio sound design &amp; 3D CGI lighting.</p>
           </div>
         </div>
-        <div class="float-badge badge-1"><span class="dot"></span> AI Commercials &amp; Ads</div>
-        <div class="float-badge badge-2"><span class="dot" style="background:#10B981;"></span> AI Influencer &amp; UGC</div>
-        <div class="float-badge badge-3"><span class="dot" style="background:#F59E0B;"></span> Music, Sports &amp; Kids AI</div>
+        <span class="btn btn-dark btn-pill">Play Showreel ▶</span>
       </div>
     </div>
   </section>
@@ -1233,23 +1492,23 @@
     </div>
   </div>
 
-  <!-- Dark Stats Banner -->
-  <section class="dark-section stats-section">
+  <!-- Dark Animated Stats Banner -->
+  <section class="dark-section stats-section" id="statsSection">
     <div class="container stats-grid">
       <div class="stat-card reveal">
-        <div class="stat-num">75<span>+</span></div>
+        <div class="stat-num"><span class="counter" data-target="75">0</span><span>+</span></div>
         <p class="stat-desc">AI videos, brand ads, animations &amp; creative films produced end-to-end</p>
       </div>
       <div class="stat-card reveal">
-        <div class="stat-num">25<span>+</span></div>
+        <div class="stat-num"><span class="counter" data-target="25">0</span><span>+</span></div>
         <p class="stat-desc">AI Music Videos created &amp; published across YouTube and social</p>
       </div>
       <div class="stat-card reveal">
-        <div class="stat-num">20<span>+</span></div>
+        <div class="stat-num"><span class="counter" data-target="20">0</span><span>+</span></div>
         <p class="stat-desc">3D-style AI Kids Animations &amp; character-consistent stories</p>
       </div>
       <div class="stat-card reveal">
-        <div class="stat-num">7<span></span></div>
+        <div class="stat-num"><span class="counter" data-target="7">0</span><span></span></div>
         <p class="stat-desc">Specialized AI video categories tailored for global brands &amp; creators</p>
       </div>
     </div>
@@ -1282,6 +1541,15 @@
 
       <div class="project-grid" id="projectGrid">
         <!-- Rendered by JS -->
+      </div>
+
+      <!-- Free Custom Sample Offer Card -->
+      <div class="sample-banner reveal">
+        <div>
+          <h3>Want to test my quality before hiring?</h3>
+          <p>Send me your product link or script idea—I'll craft a <strong>free 15–30 second custom AI sample video</strong> tailored to your brand so you can see the results first-hand.</p>
+        </div>
+        <a href="https://wa.me/8801913340518?text=Hi%20Nasrullah%2C%20I%27d%20like%20to%20request%20a%20free%20custom%20AI%20video%20sample%20for%20my%20brand." target="_blank" rel="noopener" class="btn btn-white btn-pill">Claim Free Sample →</a>
       </div>
     </div>
   </section>
@@ -1413,33 +1681,6 @@
     </div>
   </section>
 
-  <!-- Creative Philosophy -->
-  <section class="section">
-    <div class="container">
-      <div class="section-eyebrow">Creative Philosophy</div>
-      <h2 class="section-title">What makes an <span class="serif-italic">AI video</span> actually work</h2>
-
-      <div class="quotes-grid">
-        <div class="quote-card reveal">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">The first three seconds decide whether a viewer scrolls past or watches your brand story.</p>
-        </div>
-        <div class="quote-card reveal">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">AI is the camera and the studio—but pacing, lighting, and storytelling are what make it feel real.</p>
-        </div>
-        <div class="quote-card reveal">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">Good editing is invisible. The emotion and the product are what the audience remembers.</p>
-        </div>
-        <div class="quote-card reveal">
-          <div class="quote-mark">“</div>
-          <p class="quote-text">Every great commercial starts with clarity: one strong visual hook, one unforgettable message.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Skills & Tools -->
   <section class="section section-soft" id="skills">
     <div class="container">
@@ -1509,6 +1750,42 @@
     </div>
   </section>
 
+  <!-- FAQ Section -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-eyebrow">Common Questions</div>
+      <h2 class="section-title">Frequently Asked <span class="serif-italic">Questions</span></h2>
+      <p class="section-sub">Everything brands and hiring managers usually ask before starting a project.</p>
+
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q">How fast can you deliver an AI commercial or video ad? <span class="faq-icon">+</span></button>
+          <div class="faq-a" style="max-height:180px;">
+            <div class="faq-a-inner">Short-form AI video ads and UGC reels (15–30s) are typically delivered within 24–48 hours. Full-length AI music videos or multi-scene commercials take 3–5 days depending on complexity.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What resolution and aspect ratios do you provide? <span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <div class="faq-a-inner">All final videos are delivered in crisp 1080p or upscaled 2K quality—formatted for 9:16 (TikTok, Reels, Shorts) or 16:9 (YouTube, websites, broadcast ads).</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can you keep my actual product or character consistent across scenes? <span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Yes. I use reference-locked character and product workflows combining Imagen, Google Flow, and Veo 3 so your brand logo, packaging, or AI spokesperson stays consistent throughout the video.</div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you offer revisions and custom voiceovers/music? <span class="faq-icon">+</span></button>
+          <div class="faq-a">
+            <div class="faq-a-inner">Absolutely. Every project includes revisions for pacing, captions, and sound design, plus custom studio-grade AI voiceovers (ElevenLabs) and original soundtracks (Suno AI) in multiple languages.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Dark Contact Footer -->
   <footer class="dark-section footer-cta" id="contact">
     <div class="container">
@@ -1522,6 +1799,7 @@
         <div>
           <div class="contact-label">Email</div>
           <a href="mailto:Nasrullahh.it@gmail.com" class="contact-val">Nasrullahh.it@gmail.com</a>
+          <button class="copy-mini-btn" id="copyEmailBtn" type="button">Copy</button>
         </div>
         <div>
           <div class="contact-label">WhatsApp / Phone</div>
@@ -1551,6 +1829,14 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/8801913340518" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.74 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.41zM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.9a9.85 9.85 0 0 1 2.9 7.01c0 5.46-4.45 9.89-9.91 9.89zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <div class="toast" id="toast"></div>
+
   <!-- Video Player Modal -->
   <div class="modal-backdrop" id="playerModal">
     <div class="modal-box player-box">
@@ -1567,7 +1853,89 @@
   </div>
 
   <script>
-    // 1. Your 10 Core Uploaded Videos (exact filenames preserved) + 5 Additional Flagship Slots (Total 15 in All Works)
+    // Dark / Light Cinema Mode Toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("nasrullah_theme") || "light";
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("nasrullah_theme", "light");
+        themeToggle.textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("nasrullah_theme", "dark");
+        themeToggle.textContent = "☀️";
+      }
+    });
+
+    // Toast helper
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    // One-Click Copy Email
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText("Nasrullahh.it@gmail.com").then(() => {
+        showToast("Email copied: Nasrullahh.it@gmail.com");
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const body = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => {
+          i.classList.remove("open");
+          i.querySelector(".faq-a").style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          body.style.maxHeight = body.scrollHeight + "px";
+        }
+      });
+    });
+
+    // Animated Stats Counter
+    let countersStarted = false;
+    function runCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+      document.querySelectorAll(".counter").forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 35));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 28);
+      });
+    }
+
+    const statsObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        runCounters();
+        statsObs.disconnect();
+      }
+    }, { threshold: 0.3 });
+    statsObs.observe(document.getElementById("statsSection"));
+
+    // Portfolio Projects (15 in All Works + exact category counts)
     const CORE_PROJECTS = [
       { id: "aura-luxe", featured: true, title: "Aura Luxe Jewels — Luxury Commercial", category: "AI Commercials", ratio: "9:16", description: "High-end vertical AI jewelry commercial with studio macro diamond shots and luxury typography.", videoUrl: "Aura_Luxe_Jewels (1) (online-video-cutter.com).mp4", gradient: "grad-1" },
       { id: "underwater-watch", featured: true, title: "Chronos Apex — Underwater 3D CGI Commercial", category: "AI Commercials", ratio: "9:16", description: "Dynamic underwater 3D CGI luxury watch commercial featuring splash physics and macro dial detail.", videoUrl: "Underwater (online-video-cutter.com).mp4", gradient: "grad-2" },
@@ -1579,7 +1947,6 @@
       { id: "music-video-27", featured: true, title: "Midnight Rhythm — 15s Vertical AI Music Visual", category: "AI Music Videos", ratio: "9:16", description: "Punchy 15-second 2K vertical AI music reel crafted for Shorts, TikTok, and Instagram Reels.", videoUrl: "music-video27-15s-916-2k.mp4", gradient: "grad-3" },
       { id: "music-video-32", featured: true, title: "Velvet Echoes — 26s HQ AI Music Video", category: "AI Music Videos", ratio: "9:16", description: "High-definition 26-second vertical AI music video combining consistent character visuals with dreamy grading.", videoUrl: "music-video32-26s-916-2k-hq.mp4", gradient: "grad-6" },
       { id: "green-robot-hero", featured: true, title: "Green Robot Hero — 3D AI Kids Animation", category: "Kids Animation", ratio: "16:9", description: "Colorful 3D-style AI kids animated adventure featuring an expressive robot hero.", videoUrl: "green-robot-hero-v4.mp4", gradient: "grad-5" },
-      // 5 Extra Flagship Cards (bringing All Works to 15) — replace videoUrl with your .mp4 filename or YouTube Unlisted link
       { id: "sports-featured-1", featured: true, title: "Stadium Rush — Cinematic Sports Promo", category: "Cinematic Sports Video", ratio: "16:9", description: "High-adrenaline AI sports commercial with dynamic slow-motion, stadium lights, and sound design.", videoUrl: "sports-1.mp4", gradient: "grad-2" },
       { id: "influencer-featured-2", featured: true, title: "Glow Skincare — AI Influencer Reel", category: "AI Influencer Content", ratio: "9:16", description: "Hyper-realistic AI brand ambassador presenting skincare benefits in a natural UGC format.", videoUrl: "influencer-2.mp4", gradient: "grad-4" },
       { id: "commercial-featured-3", featured: true, title: "Obsidian Perfume — 3D CGI Commercial", category: "AI Commercials", ratio: "9:16", description: "Luxury fragrance commercial with liquid simulation, golden particles, and dramatic lighting.", videoUrl: "commercial-3.mp4", gradient: "grad-1" },
@@ -1587,7 +1954,6 @@
       { id: "cinematic-featured-2", featured: true, title: "Cyberverse Horizon — Cinematic AI Trailer", category: "Cinematic Videos", ratio: "16:9", description: "Futuristic sci-fi visual storytelling piece highlighting world-building and dramatic pacing.", videoUrl: "cinematic-2.mp4", gradient: "grad-6" }
     ];
 
-    // 2. Category targets: AI Video Ads (9), AI Commercials (5), AI Influencer Content (7), AI Music Videos (25), Cinematic Sports Video (5), Kids Animation (20), Cinematic Videos (8)
     const CATEGORY_CONFIG = [
       { name: "AI Video Ads", total: 9, prefix: "ad", ratio: "9:16", grad: "grad-3", desc: "High-converting AI product video ad crafted for social media & e-commerce campaigns." },
       { name: "AI Commercials", total: 5, prefix: "commercial", ratio: "9:16", grad: "grad-1", desc: "Studio-grade 3D CGI & AI brand commercial with cinematic lighting and motion." },
