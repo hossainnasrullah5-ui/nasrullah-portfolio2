@@ -1452,10 +1452,10 @@
       </div>
 
       <!-- Auto-Playing Showreel Strip -->
-      <div class="showreel-strip" onclick="openPlayer('aura-luxe')">
+      <div class="showreel-strip" onclick="openPlayer('commercial-featured-3')">
         <div class="showreel-left">
           <div class="showreel-mini-vid">
-            <video src="Aura_Luxe_Jewels%20(1)%20(online-video-cutter.com).mp4" autoplay muted loop playsinline></video>
+            <video src="https://youtu.be/Jg6eOAjdA94" autoplay muted loop playsinline></video>
             <div class="showreel-play-mini">▶</div>
           </div>
           <div class="showreel-meta">
@@ -1533,7 +1533,7 @@
         <button class="filter-btn active" data-filter="All">All Works (15)</button>
         <button class="filter-btn" data-filter="AI Video Ads">AI Video Ads (3)</button>
         <button class="filter-btn" data-filter="AI Commercials">AI Commercials (3)</button>
-        <button class="filter-btn" data-filter="AI Influencer Content">AI Influencer Content (1)</button>
+        <!-- <button class="filter-btn" data-filter="AI Influencer Content">AI Influencer Content (1)</button> -->
         <button class="filter-btn" data-filter="AI Music Videos">AI Music Videos (10)</button>
         <button class="filter-btn" data-filter="Cinematic Sports Video">Cinematic Sports Video (1)</button>
         <button class="filter-btn" data-filter="Kids Animation">Kids Animation (1)</button>
@@ -2010,7 +2010,7 @@
       if (!videoSrc) return "";
       const ytId = extractYouTubeId(videoSrc);
       if (ytId) {
-        return `<img class="thumb-media" src="https://img.youtube.com/vi/${ytId}/maxresdefault.jpg" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';}else{this.style.display='none';}" alt="Video preview" />`;
+        return `<img class="thumb-media" src="https://img.youtube.com/vi/${ytId}/maxresdefault.jpg" onload="if(this.naturalWidth<=120){if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';}else{this.style.display='none';}}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://img.youtube.com/vi/${ytId}/hqdefault.jpg';}else{this.style.display='none';}" alt="Video preview" />`;
       }
       const lower = videoSrc.toLowerCase();
       if (lower.endsWith(".mp4") || lower.endsWith(".webm")) {
